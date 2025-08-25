@@ -1,0 +1,595 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>John Michael Oliba - Curriculum Vitae</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .cv-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #1a2530);
+            color: white;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .profile-img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 4px solid #4DA8DA;
+            margin-right: 30px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #ddd;
+        }
+        
+        .profile-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .profile-img i {
+            font-size: 60px;
+            color: #777;
+        }
+        
+        .header-content h1 {
+            font-size: 32px;
+            margin-bottom: 5px;
+        }
+        
+        .header-content p {
+            margin: 3px 0;
+            color: #e0e0e0;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            color: #2c3e50;
+            font-size: 22px;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #4DA8DA;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            color: #4DA8DA;
+        }
+        
+        .summary {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #4DA8DA;
+            margin-bottom: 30px;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .skill-category {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        .skill-category h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .skill-list {
+            list-style-type: none;
+        }
+        
+        .skill-list li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .skill-list li i {
+            color: #4DA8DA;
+            font-size: 14px;
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            height: calc(100% - 16px);
+            width: 2px;
+            background-color: #4DA8DA;
+        }
+        
+        .timeline-item {
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -30px;
+            top: 8px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #4DA8DA;
+            border: 2px solid white;
+            box-shadow: 0 0 0 2px #4DA8DA;
+        }
+        
+        .timeline-title {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .timeline-date {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 8px;
+        }
+        
+        .timeline-content {
+            margin-top: 5px;
+        }
+        
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .cert-item {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        .cert-item h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .cert-date {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        
+        .interests {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .interest-item {
+            background-color: #eef5ff;
+            padding: 10px 15px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .references {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .ref-item {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        .ref-name {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .ref-position {
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .ref-contact {
+            margin-top: 10px;
+        }
+        
+        .ref-contact p {
+            margin: 5px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px;
+            }
+            
+            .profile-img {
+                margin-right: 0;
+                margin-bottom: 20px;
+            }
+            
+            .contact-info {
+                justify-content: center;
+            }
+            
+            .skills-grid, .cert-grid, .references {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .print-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #2c3e50;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.3s;
+            z-index: 100;
+        }
+        
+        .print-btn:hover {
+            background-color: #4DA8DA;
+        }
+    </style>
+</head>
+<body>
+    <div class="cv-container">
+        <div class="header">
+
+<div class="profile-img">
+    <img src="https://raw.githubusercontent.com/johnmicky1/Profile-pic/main/Profile-PIC.png" 
+         alt="John Michael Oliba" 
+         style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;" 
+         onerror="this.style.display='none'; this.parentNode.innerHTML='<i class=\'fas fa-user\'></i>'">
+</div>
+
+            <div class="header-content">
+                <h1>John Michael Oliba</h1>
+                <p><i class="fas fa-envelope"></i> johnmicky1@gmail.com</p>
+                <p><i class="fas fa-phone"></i> 0701360797 or 0782360797</p>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Kampala, Uganda</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="summary">
+                <h2>Professional Summary</h2>
+                <p>Highly motivated and passionate IT professional with a strong background in systems administration, cybersecurity, and financial management. Proven ability to work in fast-paced environments and lead teams to achieve exceptional results.</p>
+            </div>
+            
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-star"></i> Key Skills and Competencies</h2>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h3>IT & Technical Skills</h3>
+                        <ul class="skill-list">
+                            <li><i class="fas fa-check"></i> Systems Administration</li>
+                            <li><i class="fas fa-check"></i> Hardware & Software Management</li>
+                            <li><i class="fas fa-check"></i> Network Security Monitoring</li>
+                            <li><i class="fas fa-check"></i> Firewall Tools & Encryption</li>
+                            <li><i class="fas fa-check"></i> Penetration Testing</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h3>Data & Analysis</h3>
+                        <ul class="skill-list">
+                            <li><i class="fas fa-check"></i> Data Cleaning & Analysis</li>
+                            <li><i class="fas fa-check"></i> Excel, Word, Python, Atlas Ti</li>
+                            <li><i class="fas fa-check"></i> Financial Analysis</li>
+                            <li><i class="fas fa-check"></i> Operational Efficiency</li>
+                            <li><i class="fas fa-check"></i> Analytical Decision-Making</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h3>Soft Skills</h3>
+                        <ul class="skill-list">
+                            <li><i class="fas fa-check"></i> Strong Written & Oral Communication</li>
+                            <li><i class="fas fa-check"></i> Critical Thinking</li>
+                            <li><i class="fas fa-check"></i> Team Training & Leadership</li>
+                            <li><i class="fas fa-check"></i> Project Coordination</li>
+                            <li><i class="fas fa-check"></i> Customer Service</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-graduation-cap"></i> Education and Certifications</h2>
+                
+                <h3>Cloud Certifications</h3>
+                <div class="cert-grid">
+                    <div class="cert-item">
+                        <h3>Cloud Foundations and Essentials</h3>
+                        <div class="cert-date">April 2025 - Present</div>
+                        <p>Comprehensive training covering AWS, Azure, and Google Cloud platforms, including cloud computing fundamentals, networking, IAM, and storage solutions.</p>
+                    </div>
+                    
+                    <div class="cert-item">
+                        <h3>Advanced Cloud Engineering & DevOps</h3>
+                        <p>Linux essentials, shell scripting, programming, and automation tools.</p>
+                    </div>
+                </div>
+                
+                <h3 style="margin-top: 20px;">Other IT Certifications</h3>
+                <div class="cert-grid">
+                    <div class="cert-item">
+                        <h3>Microsoft Certifications</h3>
+                        <p>Azure Fundamentals AZ900, AI Fundamentals, Data Fundamentals, Server MCSE, MCSA, MCP</p>
+                    </div>
+                    
+                    <div class="cert-item">
+                        <h3>Networking Certifications</h3>
+                        <p>Cisco CCNA, Huawei Certified Routing and Switching, CompTIA A+ IT Technician</p>
+                    </div>
+                    
+                    <div class="cert-item">
+                        <h3>Other Professional Certificates</h3>
+                        <p>Google IT Support Professional, Developing Apps on GCP, Digital Marketing Fundamentals</p>
+                    </div>
+                </div>
+                
+                <h3 style="margin-top: 20px;">Banking and Compliance Certificates</h3>
+                <div class="timeline-content">
+                    <p>Group Code of Conduct, Operational Risk Management, Fire Fighting and Prevention, Anti-Money Laundering, Health, Safety, and Environment</p>
+                </div>
+                
+                <h3 style="margin-top: 20px;">Bachelor's Qualification</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-title">Bachelor of Business Administration (BBA)</div>
+                        <div class="timeline-date">Makerere University Business School, April 2007</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-briefcase"></i> Work Experience</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-title">Data Centre Operator</div>
+                        <div class="timeline-date">18-Jun-2024 – Present</div>
+                        <div class="timeline-content">
+                            <p>Monitors systems and resolves operational issues, manages backups, upgrades, and disaster recovery, oversees inventory and ensures secure, efficient data centre operations.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-title">Mentor/Trainer (Part-Time)</div>
+                        <div class="timeline-date">04-Feb-2019 – 10-Jun-2024</div>
+                        <div class="timeline-content">
+                            <p>Google Africa Developer Scholarship, Women Techmakers, GCP Mentorship. Trained learners on MySQL, Python, Terraform, and GCP tools (Cloud SQL, Compute Engine).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-title">IT Support Officer (Part-Time)</div>
+                        <div class="timeline-date">05-Sep-2016 – 10-Jun-2024</div>
+                        <div class="timeline-content">
+                            <p>JB IT Services. Managed cloud-based systems and user support, repaired hardware, provided training, and administered office systems.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-title">Standard Chartered Bank - Teller / Acting Branch Operations Executive</div>
+                        <div class="timeline-date">12-Nov-2012 – 26-Aug-2016</div>
+                        <div class="timeline-content">
+                            <p>Oversaw ATM and branch operations, managed petty cash, reconciled accounts, processed taxes and salaries.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-title">Barclays Bank - Kabale Branch - Teller</div>
+                        <div class="timeline-date">06-Feb-2012 – 02-Nov-2012</div>
+                        <div class="timeline-content">
+                            <p>Handled NSSF payments, POS transactions, and customer support.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-title">St. Francis Hospital Nsambya - Data Entrant</div>
+                        <div class="timeline-date">09-Mar-2009 – 27-Jan-2012</div>
+                        <div class="timeline-content">
+                            <p>Validated, cleaned, and managed laboratory data; enhanced database efficiency.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-title">Computer Revolution Africa - Assistant Project Manager</div>
+                        <div class="timeline-date">05-May-2008 – 27-Feb-2009</div>
+			<div class="timeline-content">
+                            <p>Network upgrades, disaster recovery, firewall setup, and AD configuration.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-title">Smart Quality Enterprises Ltd - Accounts Assistant</div>
+                        <div class="timeline-date">13-Sep-2004 – 25-Apr-2008</div>
+                        <div class="timeline-content">
+                            <p>Managed accounts payable/receivable, payroll, and financial reporting.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-title">Smart Quality Enterprises Ltd - Sales Executive</div>
+                        <div class="timeline-date">18-Nov-2002 – 30-Jul-2004</div>
+                        <div class="timeline-content">
+                            <p>Identified and pursued new business opportunities, consistently met sales targets, and demonstrated expertise through product knowledge.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-heart"></i> Interests</h2>
+                <div class="interests">
+                    <div class="interest-item">
+                        <i class="fas fa-search"></i>
+                        <span>Research in IT, Health, and Education</span>
+                    </div>
+                    <div class="interest-item">
+                        <i class="fas fa-plane"></i>
+                        <span>Travelling</span>
+                    </div>
+                    <div class="interest-item">
+			<i class="fas fa-tv"></i>
+                        <span>Watching documentaries</span>
+                    </div>
+                    <div class="interest-item">
+                        <i class="fas fa-handshake"></i>
+                        <span>Networking and building friendships</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-comments"></i> References</h2>
+                <div class="references">
+                    <div class="ref-item">
+                        <div class="ref-name">Apeduno Stella Ruth</div>
+                        <div class="ref-position">Branch Operations and Support Manager, Standard Chartered Bank</div>
+                        <div class="ref-contact">
+                            <p><i class="fas fa-envelope"></i> stella.apedun@sc.com / esterijedidiah@gmail.com</p>
+                            <p><i class="fas fa-phone"></i> +256 779 460 547</p>
+                        </div>
+                    </div>
+                    
+                    <div class="ref-item">
+			<div class="ref-name">Ntalo John Bosco</div>
+                        <div class="ref-position">Director / Head Technical Operations, JB IT Services</div>
+                        <div class="ref-contact">
+                            <p><i class="fas fa-envelope"></i> ntalo@jbitservicesltd.com / ntalojohn@gmail.com</p>
+                            <p><i class="fas fa-phone"></i> +256 784 599 857</p>
+                        </div>
+                    </div>
+                    
+                    <div class="ref-item">
+                        <div class="ref-name">Ogara Collin</div>
+                        <div class="ref-position">Head of Resource Mobilization and Research, FAWE Uganda</div>
+                        <div class="ref-contact">
+			    <p><i class="fas fa-envelope"></i> ogaracollin@gmail.com / research@faweuganda.org</p>
+                            <p><i class="fas fa-phone"></i> +256 772 559 364 / +256 702 559 364</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <button class="print-btn" onclick="window.print()">
+        <i class="fas fa-print"></i>
+        Print CV
+    </button>
+
+    <script>
+        // Add current date to the CV
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentDate = new Date().toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+            
+            const dateElement = document.createElement('p');
+            dateElement.innerHTML = `<i class="fas fa-calendar-alt"></i> CV Last Updated: ${currentDate}`;
+            dateElement.style.marginTop = '10px';
+            dateElement.style.color = '#666';
+            
+            document.querySelector('.contact-info').appendChild(dateElement);
+        });
+    </script>
+</body>
+</html>
